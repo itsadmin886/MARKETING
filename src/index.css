@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyber-Punk Marketing Company Design System - Dark Neon Theme
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark Backgrounds */
+    --background: 240 20% 5%;         /* #0A0A0F - almost black with blue hint */
+    --foreground: 0 0% 100%;          /* #FFFFFF - pure white headlines */
+
+    --card: 240 33% 10%;              /* #111122 - dark navy/gray sections */
+    --card-foreground: 0 0% 88%;      /* #E0E0E0 - body text */
+
+    --popover: 240 33% 10%;
+    --popover-foreground: 0 0% 88%;
+
+    /* Neon Accent Colors */
+    --primary: 184 100% 50%;          /* #00F0FF - neon cyan */
+    --primary-foreground: 240 20% 5%; /* #0A0A0F - dark text on cyan */
+    --primary-hover: 184 100% 60%;    /* lighter cyan on hover */
+
+    /* Secondary Neon Colors */
+    --secondary: 50 100% 52%;         /* #FFD60A - electric yellow */
+    --secondary-foreground: 240 20% 5%; /* #0A0A0F - dark text on yellow */
+
+    --muted: 240 33% 10%;             /* #111122 - dark sections */
+    --muted-foreground: 0 0% 63%;     /* #A0A0A0 - muted text */
+
+    --accent: 273 67% 59%;            /* #9D4EDD - neon violet */
+    --accent-foreground: 0 0% 100%;   /* white text on violet */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 33% 15%;            /* slightly lighter than card */
+    --input: 240 33% 10%;             /* same as card */
+    --ring: 184 100% 50%;             /* neon cyan focus ring */
+
+    /* Cyber-Punk Design Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(184 100% 50%), hsl(273 67% 59%)); /* cyan to violet */
+    --gradient-secondary: linear-gradient(135deg, hsl(50 100% 52%), hsl(184 100% 50%)); /* yellow to cyan */
+    --gradient-subtle: linear-gradient(180deg, hsl(240 20% 5%), hsl(240 33% 10%)); /* dark gradient */
+    
+    /* Glow Effects */
+    --glow-cyan: 0 0 20px hsl(184 100% 50% / 0.5), 0 0 40px hsl(184 100% 50% / 0.3);
+    --glow-violet: 0 0 20px hsl(273 67% 59% / 0.5), 0 0 40px hsl(273 67% 59% / 0.3);
+    --glow-yellow: 0 0 20px hsl(50 100% 52% / 0.5), 0 0 40px hsl(50 100% 52% / 0.3);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 6px -1px hsl(240 20% 0% / 0.3), 0 2px 4px -1px hsl(240 20% 0% / 0.2);
+    --shadow-bubble: 0 10px 25px -5px hsl(184 100% 50% / 0.25), 0 10px 10px -5px hsl(184 100% 50% / 0.1);
+    --shadow-card-hover: 0 0 15px hsl(273 67% 59% / 0.4);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 240 20% 5%;      /* same as main background */
+    --sidebar-foreground: 0 0% 88%;       /* body text color */
+    --sidebar-primary: 184 100% 50%;      /* neon cyan */
+    --sidebar-primary-foreground: 240 20% 5%;
+    --sidebar-accent: 240 33% 10%;        /* card background */
+    --sidebar-accent-foreground: 0 0% 88%;
+    --sidebar-border: 240 33% 15%;        /* border color */
+    --sidebar-ring: 184 100% 50%;         /* neon cyan */
+  }
+
+  /* Remove .dark since we're going full dark theme */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Cyber-Punk Staff Bubble with Neon Glow */
+  .staff-bubble {
+    @apply relative overflow-hidden rounded-full transition-all duration-300 hover:scale-105 cursor-pointer;
+    box-shadow: var(--shadow-bubble);
+    border: 2px solid transparent;
+  }
+
+  .staff-bubble:hover {
+    box-shadow: var(--glow-cyan);
+    border-color: hsl(var(--primary));
+  }
+
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-16;
+  }
+
+  /* Neon Gradient Text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Cyber-Punk Primary Button (Electric Yellow) */
+  .btn-primary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--glow-yellow);
+  }
+
+  /* Cyber-Punk Secondary Button (Neon Cyan) */
+  .btn-secondary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-secondary:hover {
+    box-shadow: var(--glow-cyan);
+  }
+
+  /* Neon Navigation */
+  .nav-link-hover {
+    transition: all 0.3s ease;
+    text-shadow: none;
+  }
+
+  .nav-link-hover:hover {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 8px hsl(var(--primary));
+  }
+
+  /* Glowing Card Hover Effect */
+  .card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: hsl(var(--accent));
+  }
+
+  /* Neon Glow Text Effect */
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+}
